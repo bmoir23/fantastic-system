@@ -4,9 +4,9 @@ import * as schema from './schema';
 
 const databaseUrl = process.env.DATABASE_URL;
 
-if (!databaseUrl && process.env.NODE_ENV === 'production') {
-  throw new Error('DATABASE_URL environment variable is required in production');
+if (!databaseUrl) {
+  throw new Error('DATABASE_URL environment variable is not set. Copy .env.example to .env.local and fill in your Neon connection string.');
 }
 
-const sql = neon(databaseUrl || 'postgresql://placeholder:placeholder@localhost/placeholder');
+const sql = neon(databaseUrl);
 export const db = drizzle(sql, { schema });
